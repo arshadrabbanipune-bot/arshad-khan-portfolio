@@ -1,0 +1,157 @@
+/* Ridgeline Typing: homepage card and product page. Colours follow the app's own cyan-to-magenta trail. */
+.rl-accent { color: #67e8f9; }
+.rl-button {
+  color: #071122;
+  border-color: transparent;
+  background: linear-gradient(110deg, #22d3ee, #a78bfa 55%, #f472b6);
+  box-shadow: 0 12px 40px rgba(34, 211, 238, .16);
+}
+.rl-button:hover { box-shadow: 0 14px 48px rgba(244, 114, 182, .3); }
+
+/* Homepage card */
+.ridgeline-card {
+  display: grid;
+  grid-template-columns: .88fr 1.12fr;
+  margin-top: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, .22);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(167, 139, 250, .16), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(34, 211, 238, .12), transparent 60%),
+    #0c0f1c;
+}
+.ridgeline-card .project-copy h3 { font-size: clamp(42px, 5vw, 66px); }
+.rl-card-image { position: relative; min-height: 470px; display: flex; align-items: center; padding: 44px 34px 44px 0; }
+.rl-card-image > a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, .3);
+  border-radius: 14px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, .4);
+  transform: rotate(2deg);
+  transition: transform .25s;
+}
+.rl-card-image > a:hover { transform: rotate(0); }
+.rl-card-image img { display: block; width: 100%; height: auto; }
+.rl-card-image .project-number { top: 20px; right: 24px; left: auto; color: #a5f3fc; }
+.rl-new { padding: 2px 8px; border-radius: 999px; color: #071122; background: #67e8f9; font-weight: 700; letter-spacing: .08em; }
+
+/* Product page */
+.rl-hero { padding-top: 48px; }
+.rl-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(285px, .7fr);
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+  padding-block: clamp(32px, 5vw, 64px);
+}
+.rl-hero-grid h1 { margin: 0; font-size: clamp(52px, 6.8vw, 88px); line-height: 1.02; letter-spacing: -.065em; }
+.rl-hero-grid h1 span {
+  background: linear-gradient(100deg, #22d3ee, #a78bfa 60%, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.rl-intro > .eyebrow { font-size: 11px; }
+.rl-tagline { margin: 16px 0 12px; font-size: clamp(22px, 3vw, 34px); line-height: 1.2; letter-spacing: -.035em; }
+.rl-lede { max-width: 46ch; margin: 0 0 24px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.rl-download-card {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid rgba(103, 232, 249, .3);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 20% 0%, rgba(34, 211, 238, .18), transparent 80%), #0e1424;
+}
+.rl-download-card .eyebrow { margin: 0 0 15px; }
+.rl-download-button { width: 100%; gap: 10px; }
+.rl-installer-details { margin: 12px 0 20px; color: #c7d2e4; font-size: 13px; }
+.rl-download-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.rl-download-links a, .rl-checksum summary { color: #a5f3fc; font-size: 13px; }
+.rl-download-links a { text-decoration: underline; text-underline-offset: 3px; }
+.rl-download-links a:hover { color: white; }
+
+.rl-hero-image, .rl-screen { margin: 0; overflow: hidden; border: 1px solid rgba(103, 232, 249, .25); border-radius: 20px; background: #0b0f1c; }
+.rl-hero-image > img, .rl-screen > img { display: block; width: 100%; height: auto; }
+.rl-hero-image figcaption, .rl-screen figcaption {
+  display: flex; justify-content: space-between; gap: 15px;
+  padding: 17px 22px;
+  border-top: 1px solid rgba(103, 232, 249, .16);
+  color: #a5f3fc;
+  font: 10px Consolas, monospace; letter-spacing: .1em;
+}
+.rl-screen { margin-top: 40px; }
+.rl-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 25px; margin: 0; padding: 32px 0; border-bottom: 1px solid var(--line); }
+.rl-facts dt { margin-bottom: 8px; color: var(--dim); font: 10px Consolas, monospace; letter-spacing: .07em; text-transform: uppercase; }
+.rl-facts dd { margin: 0; color: #d3dbe8; font-size: 13px; }
+.rl-case .case-section { padding-block: 85px; }
+.rl-case .case-section, #install, #download { scroll-margin-top: 140px; }
+
+.rl-worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.rl-worlds li { display: flex; gap: 18px; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(150deg, rgba(34, 211, 238, .06), transparent 55%), var(--surface); }
+.rl-worlds li > span { color: #67e8f9; font: 11px Consolas, monospace; padding-top: 6px; }
+.rl-worlds h3 { margin: 0; font-size: 21px; letter-spacing: -.3px; }
+.rl-worlds b { display: block; margin-top: 6px; color: #f0abfc; font: 10px Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.rl-worlds p { margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.rl-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.rl-feature { padding: 32px; border: 1px solid rgba(103, 232, 249, .16); border-radius: 16px; background: linear-gradient(135deg, rgba(76, 61, 140, .28), #0d1019); }
+.rl-feature > span { color: #67e8f9; font: 11px Consolas, monospace; }
+.rl-feature h3 { margin: 30px 0 12px; font-size: 24px; letter-spacing: -.7px; }
+.rl-feature p, .rl-decisions p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+.rl-decisions article { display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.rl-decisions article > span { padding-top: 5px; color: #67e8f9; font: 11px Consolas, monospace; }
+.rl-decisions h3 { margin: 0; font-size: 21px; letter-spacing: -.3px; }
+.rl-decisions p { margin-top: 12px; }
+
+.rl-requirements { margin-top: 22px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.rl-steps .step::before { color: #67e8f9; }
+.rl-faq summary::after { color: #f0abfc; }
+
+.rl-download-panel {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center;
+  padding: clamp(32px, 6vw, 72px);
+  border: 1px solid rgba(103, 232, 249, .32);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(34, 211, 238, .18), transparent 70%),
+    radial-gradient(ellipse at 100% 0%, rgba(244, 114, 182, .14), transparent 60%),
+    #0d1120;
+}
+.rl-download-panel h2 { margin: 0 0 12px; font-size: clamp(40px, 5vw, 66px); line-height: 1; letter-spacing: -.055em; }
+.rl-download-panel p { max-width: 600px; margin: 0; color: var(--muted); }
+.rl-notes { margin-top: 14px !important; font-size: 14px; }
+.rl-notes b { color: var(--ink); }
+.rl-checksum { margin-top: 18px; }
+.rl-checksum summary { width: fit-content; cursor: pointer; }
+.rl-checksum code { display: block; margin-top: 10px; color: #d3dbe8; overflow-wrap: anywhere; }
+.rl-panel-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+
+.rl-case :focus-visible, .ridgeline-card :focus-visible { outline: 2px solid #67e8f9; outline-offset: 5px; }
+
+@media (max-width: 900px) {
+  .ridgeline-card { grid-template-columns: 1fr; }
+  .rl-card-image { order: -1; min-height: auto; padding: 58px 30px 0; }
+  .ridgeline-card .project-copy { padding: 36px; }
+  .rl-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 40px; }
+  .rl-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rl-worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rl-download-panel { grid-template-columns: minmax(0, 1fr); padding: 32px; }
+  .rl-hero-image figcaption, .rl-screen figcaption { flex-wrap: wrap; font-size: 9px; }
+  .rl-case .case-section { padding-block: 55px; }
+}
+@media (max-width: 560px) {
+  .rl-worlds, .rl-feature-grid { grid-template-columns: 1fr; }
+  .rl-feature { padding: 26px; }
+  .rl-card-image { padding: 55px 16px 0; }
+  .ridgeline-card .project-copy { padding: 27px; }
+  .rl-card-image > a { transform: none; }
+  .rl-hero { padding-top: 28px; }
+  .rl-hero-image, .rl-screen { border-radius: 12px; }
+  .rl-download-panel { padding: 26px; }
+  .rl-decisions article { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl-card-image > a { transition: none; transform: none; }
+}
