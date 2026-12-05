@@ -52,10 +52,10 @@ Each release keeps its own installer. Publishing the next release does not requi
 
 ## Publish a Ridgeline Typing update
 
-The Ridgeline page reads the same public feed the app's own updater uses: `releases/win/latest.json` in the Neon storage bucket `releases` (project `ridgeline`). See `app/ridgeline-typing/release.ts`.
+The current installer ships with the site in `public/downloads/` (recorded with its size and SHA-256 in `app/ridgeline-typing/release.ts` as `bundledInstaller`), so the download button always works. The page also reads the public feed the app's own updater uses, `releases/win/latest.json` in the Neon storage bucket `releases` (project `ridgeline`), and switches to a newer version there automatically.
 
 1. In the Ridgeline project, bump the version, build the installer and `latest.json` (`npm run dist:win-from-linux`).
 2. Put the installer, `latest.json` and `scripts/publish-update.cmd` in one folder on Windows and run the script. It uploads the installer first, then `latest.json`.
 3. Within five minutes the page shows the new version, size, release notes and SHA-256, and the download button points at the new installer. Installed apps update themselves within six hours.
 
-No portfolio code change or Vercel deployment is needed. Until a feed is published the page shows an "Ask for the installer" email button instead of a download.
+No portfolio code change or Vercel deployment is needed. To ship a new installer from the site itself instead, replace the file in `public/downloads/` and update `bundledInstaller` (`npm test` checks the size and checksum).

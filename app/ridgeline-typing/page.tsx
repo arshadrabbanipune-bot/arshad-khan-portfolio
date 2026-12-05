@@ -65,21 +65,16 @@ const faqs = [
 
 export default async function RidgelinePage() {
   const download = await getRidgelineDownload();
-  const details = download.available ? [download.version, "Windows 10/11 · 64-bit", download.size, ".exe"].join(" · ") : "";
+  const details = [download.version, "Windows 10/11 · 64-bit", download.size, ".exe"].join(" · ");
 
-  const button = (className: string) =>
-    download.available ? (
-      <a className={`button rl-button ${className}`} href={download.href} data-download aria-describedby="rl-installer-details">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
-        </svg>
-        Download for Windows
-      </a>
-    ) : (
-      <a className={`button rl-button ${className}`} href="mailto:arshadrabbanipune@gmail.com?subject=Ridgeline%20Typing%20download">
-        Ask for the installer <span aria-hidden="true">↗</span>
-      </a>
-    );
+  const button = (className: string) => (
+    <a className={`button rl-button ${className}`} href={download.href} download={download.fileName} data-download aria-describedby="rl-installer-details">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </svg>
+      Download .exe for Windows
+    </a>
+  );
 
   return <SiteFrame><main className="rl-case">
     <section className="rl-hero shell">
@@ -95,11 +90,7 @@ export default async function RidgelinePage() {
         <div className="rl-download-card" aria-label="Windows download">
           <p className="eyebrow rl-accent">WINDOWS DESKTOP APP</p>
           {button("rl-download-button")}
-          {download.available ? (
-            <p className="rl-installer-details" id="rl-installer-details">{details}</p>
-          ) : (
-            <p className="rl-installer-details">The Windows installer is being published. Check back shortly, or email me and I&apos;ll send it to you.</p>
-          )}
+          <p className="rl-installer-details" id="rl-installer-details">{details}</p>
           <div className="rl-download-links">
             <a href="#install">Installation &amp; requirements ↓</a>
             <a href="#faq">Questions ↓</a>
@@ -152,11 +143,11 @@ export default async function RidgelinePage() {
     <section className="case-section shell" id="download">
       <div className="rl-download-panel">
         <div>
-          <p className="eyebrow rl-accent">{download.available ? `WINDOWS BUILD · ${download.version.toUpperCase()}` : "WINDOWS BUILD"}</p>
+          <p className="eyebrow rl-accent">{`WINDOWS BUILD · ${download.version.toUpperCase()}`}</p>
           <h2>Start the climb.</h2>
-          <p>{download.available ? `${download.size} installer for Windows 10 and 11. Free, works offline, no account needed.` : "The installer will appear here as soon as it is published."}</p>
-          {download.available && download.notes && <p className="rl-notes"><b>What&apos;s new:</b> {download.notes}</p>}
-          {download.available && <details className="rl-checksum"><summary>Installer checksum (SHA-256)</summary><code>{download.sha256}</code></details>}
+          <p>{`${download.size} installer for Windows 10 and 11. Free, works offline, no account needed. Click the button, then open the downloaded file to install.`}</p>
+          {download.notes && <p className="rl-notes"><b>What&apos;s new:</b> {download.notes}</p>}
+          <details className="rl-checksum"><summary>Installer checksum (SHA-256)</summary><code>{download.sha256}</code></details>
         </div>
         <div className="rl-panel-actions">{button("")}<a className="text-link" href="mailto:arshadrabbanipune@gmail.com?subject=Ridgeline%20Typing%20feedback">Send feedback ↗</a></div>
       </div>

@@ -95,4 +95,16 @@ test("Ridgeline Typing page reads the app's own update feed and checks it like t
   assert.match(release, /origin !== new URL\(feedUrl\)\.origin/);
   assert.match(release, /\\\.exe\$/);
   assert.match(route, /getRidgelineDownload/);
+  assert.doesNotMatch(page, /Ask for the installer/);
+  assert.match(page, /download=\{download\.fileName\}/);
+});
+
+test("Ridgeline installer ships with the site and matches its recorded checksum", async () => {
+  const { createHash } = await import("node:crypto");
+  const release = await read("app/ridgeline-typing/release.ts");
+  const file = release.match(/url: "\/(downloads\/[^"]+\.exe)"/)[1];
+  const bytes = await readFile(new URL(`public/${file}`, root));
+  assert.equal(bytes.length, Number(release.match(/size: ([\d_]+)/)[1].replaceAll("_", "")));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), release.match(/sha256: "([a-f\d]{64})"/)[1]);
+  assert.equal(bytes.subarray(0, 2).toString(), "MZ");
 });
