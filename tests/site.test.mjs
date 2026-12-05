@@ -14,6 +14,8 @@ test("homepage preserves the portfolio and presents the three featured projects"
   assert.match(page, /Northstar/);
   assert.match(page, /Enhancer.io/);
   assert.match(page, /href="\/enhancer-io"/);
+  assert.match(page, /Ridgeline Typing/);
+  assert.match(page, /href="\/ridgeline-typing"/);
   assert.ok(page.indexOf("Imposter Arcade") < page.indexOf("Northstar"));
   assert.doesNotMatch(page, /Find the Imposter/);
 });
@@ -71,8 +73,26 @@ test("all local portfolio and downloadable game assets exist", async () => {
     "public/og.png",
     "public/images/enhancer-workspace.webp",
     "public/images/enhancer-file-tools.webp",
+    "public/images/ridgeline-typing.webp",
+    "public/images/ridgeline-course-map.webp",
   ];
   await Promise.all(paths.map((path) => access(new URL(path, root))));
   const zip = await stat(new URL("public/downloads/Imposter-Arcade-1.3-Final.zip", root));
   assert.ok(zip.size > 49_000_000 && zip.size < 55_000_000);
+});
+
+test("Ridgeline Typing page reads the app's own update feed and checks it like the updater", async () => {
+  const [page, release, route] = await Promise.all([
+    read("app/ridgeline-typing/page.tsx"),
+    read("app/ridgeline-typing/release.ts"),
+    read("app/ridgeline-typing/download/route.ts"),
+  ]);
+  for (const statement of ["30 lessons", "Basecamp", "Summit Run", "Run anyway", "Windows 10 or 11", "never stored or sent", "SHA-256"]) {
+    assert.match(page, new RegExp(statement));
+  }
+  assert.match(release, /releases\/win\/latest\.json/);
+  assert.match(release, /revalidate: 300/);
+  assert.match(release, /origin !== new URL\(feedUrl\)\.origin/);
+  assert.match(release, /\\\.exe\$/);
+  assert.match(route, /getRidgelineDownload/);
 });
