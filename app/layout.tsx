@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Arshad Khan | Designer & Product Builder",
     description:
-      "Human-centered products by Arshad Khan: Imposter Arcade, Ridgeline Typing, Northstar and Enhancer.io — a local image and PDF workspace.",
+      "Human-centered products by Arshad Khan: Imposter Arcade, KeyTrek, Northstar and Enhancer.io — a local image and PDF workspace.",
     images: [{ url: "/og.png", width: 1536, height: 1024 }],
     type: "website",
   },

@@ -6,7 +6,7 @@ import { SiteFrame } from "./site-frame";
 export const metadata: Metadata = {
   title: "Designer & Product Builder",
   description:
-    "Portfolio of Arshad Khan — industrial designer and builder of Imposter Arcade, Ridgeline Typing, Northstar and Enhancer.io.",
+    "Portfolio of Arshad Khan — industrial designer and builder of Imposter Arcade, KeyTrek, Northstar and Enhancer.io.",
 };
 
 const capabilities = [
@@ -81,18 +81,18 @@ export default function Home() {
           <article className="ridgeline-card" aria-labelledby="ridgeline-project-title">
             <div className="project-copy">
               <p className="eyebrow rl-accent"><span className="rl-new">NEW</span> TOUCH-TYPING TUTOR · WINDOWS</p>
-              <h3 id="ridgeline-project-title">Ridgeline Typing</h3>
+              <h3 id="ridgeline-project-title">KeyTrek</h3>
               <p className="project-subtitle">Learn to type without looking.</p>
               <p>A touch-typing expedition from the home row to the summit: 30 original lessons across six mountain worlds, timed tests, weak-key review, arcade challenges and a live typing meter. Works offline, with optional progress sync.</p>
               <div className="tag-row"><span>30 lessons</span><span>Weak-key review</span><span>Live WPM meter</span><span>Works offline</span></div>
               <div className="button-row compact">
-                <Link className="button rl-button magnetic" href="/ridgeline-typing">Explore &amp; download <span>↗</span></Link>
-                <a className="text-link" href="/ridgeline-typing/download">Download for Windows ↓</a>
+                <Link className="button rl-button magnetic" href="/keytrek">Explore &amp; download <span>↗</span></Link>
+                <a className="text-link" href="/keytrek/download">Download for Windows ↓</a>
               </div>
             </div>
             <div className="rl-card-image">
               <span className="project-number">PROJECT_02</span>
-              <Link href="/ridgeline-typing" aria-label="Explore Ridgeline Typing for Windows"><Image src="/images/ridgeline-typing.webp" alt="Ridgeline Typing lesson with live speed, accuracy and a colour-coded on-screen keyboard" width={1280} height={800} sizes="(max-width: 900px) 90vw, 55vw" /></Link>
+              <Link href="/keytrek" aria-label="Explore KeyTrek for Windows"><Image src="/images/keytrek.webp" alt="KeyTrek lesson with live speed, accuracy and a colour-coded on-screen keyboard" width={1280} height={800} sizes="(max-width: 900px) 90vw, 55vw" /></Link>
             </div>
           </article>
 

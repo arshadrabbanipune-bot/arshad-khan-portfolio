@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  async redirects() {
+    // Ridgeline Typing was renamed KeyTrek in 1.6: old links keep working.
+    return [
+      { source: "/ridgeline-typing", destination: "/keytrek", permanent: true },
+      { source: "/ridgeline-typing/:path*", destination: "/keytrek/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

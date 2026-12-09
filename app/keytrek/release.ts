@@ -1,6 +1,6 @@
 // The installer for the current version ships with the site itself, under public/downloads/, so the
 // download button always works and downloads straight from www.arshad-khan.com.
-// Ridgeline's Windows app also updates itself from a small public feed (latest.json) in a Neon storage
+// KeyTrek's Windows app also updates itself from a small public feed (latest.json) in a Neon storage
 // bucket. When a newer version is published there, this page switches to it within five minutes,
 // with no portfolio change or redeploy needed.
 export const feedUrl =
@@ -11,13 +11,13 @@ export const bundledInstaller = {
   url: "/downloads/Ridgeline-Typing-Setup-1.3.0.exe",
   size: 84_301_598,
   sha256: "ea7f8587aee3b31e2658da1abf2f606583cf8b2f90e1ff1560f3949366bf2118",
-  notes: "In-app updates: Ridgeline now downloads new versions by itself and updates in place with one click. No uninstalling, and your progress stays.",
+  notes: "In-app updates: KeyTrek now downloads new versions by itself and updates in place with one click. No uninstalling, and your progress stays.",
   date: "2026-12-05",
 };
 
 type Feed = { version?: unknown; url?: unknown; sha256?: unknown; size?: unknown; notes?: unknown; date?: unknown };
 
-export type RidgelineDownload = {
+export type KeyTrekDownload = {
   href: string;
   fileName: string;
   version: string;
@@ -27,10 +27,10 @@ export type RidgelineDownload = {
   date: string;
 };
 
-function describe(raw: typeof bundledInstaller, href: string): RidgelineDownload {
+function describe(raw: typeof bundledInstaller, href: string): KeyTrekDownload {
   return {
     href,
-    fileName: decodeURIComponent(href.split("/").pop() || "Ridgeline-Typing-Setup.exe"),
+    fileName: decodeURIComponent(href.split("/").pop() || "KeyTrek-Setup.exe"),
     version: `v${raw.version}`,
     size: `${Math.round(raw.size / 1024 ** 2)} MiB`,
     sha256: raw.sha256.toLowerCase(),
@@ -42,7 +42,7 @@ function describe(raw: typeof bundledInstaller, href: string): RidgelineDownload
 export const bundledDownload = describe(bundledInstaller, bundledInstaller.url);
 
 /** Checks the feed the same way the app's own updater does, so the site never links to a file the app would refuse. */
-export function parseFeed(raw: Feed | null): RidgelineDownload | null {
+export function parseFeed(raw: Feed | null): KeyTrekDownload | null {
   if (!raw || typeof raw !== "object") return null;
   const { version, url, sha256, size, notes, date } = raw;
   if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version)) return null;
@@ -68,7 +68,7 @@ const newer = (a: string, b: string) => {
 };
 
 /** The newest installer: a newer published release if there is one, otherwise the one bundled with the site. */
-export async function getRidgelineDownload(): Promise<RidgelineDownload> {
+export async function getKeyTrekDownload(): Promise<KeyTrekDownload> {
   try {
     const response = await fetch(feedUrl, { next: { revalidate: 300 }, signal: AbortSignal.timeout(3500) });
     if (!response.ok) return bundledDownload;
