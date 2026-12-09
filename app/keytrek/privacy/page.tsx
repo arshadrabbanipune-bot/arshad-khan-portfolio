@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const CONTACT = "arshadrabbanipune@gmail.com";
-const UPDATED = "8 December 2026";
+const UPDATED = "9 December 2026";
 
 export default function KeyTrekPrivacyPage() {
   return <SiteFrame><main className="rl-case rl-legal">
@@ -53,7 +53,7 @@ export default function KeyTrekPrivacyPage() {
       <ul>
         <li><strong>Supabase</strong> runs the accounts database and sign-in. Your account is stored on servers in Mumbai, India.</li>
         <li><strong>Our email delivery provider</strong> sends sign-in codes to your email address.</li>
-        <li><strong>Cloudflare</strong> serves the short page that hands Google sign-in back to the app. Like any website, it sees your IP address and browser while the page loads. It stores no account information.</li>
+        <li><strong>Cloudflare</strong> serves the short page that hands Google sign-in back to KeyTrek 1.6. Like any website, it sees your IP address and browser while the page loads. It stores no account information. From version 1.7, Google sign-in comes straight back to the app on your own computer and this page is not used.</li>
         <li><strong>Google</strong>, only if you choose to sign in with Google or connect it to your account.</li>
       </ul>
       <p>The app also checks for new versions by downloading a small public file. That request contains no personal information beyond what any web request carries, such as your IP address.</p>
@@ -67,7 +67,7 @@ export default function KeyTrekPrivacyPage() {
       </ul>
 
       <h2>How long it is kept, and deleting it</h2>
-      <p>Your account is kept until you delete it. To delete it, open KeyTrek, go to <strong>Account</strong> and choose <strong>Delete my account</strong>. Your account, your linked Google sign-in and the progress saved online are deleted straight away. Copies may stay in our provider&apos;s routine backups for a short time, until those backups are replaced. The progress on your computer is not touched. You can also ask for deletion by email.</p>
+      <p>Your account is kept until you delete it. To delete it, open KeyTrek, go to <strong>Account</strong>, choose <strong>Manage</strong>, then <strong>Delete account</strong>. Your account, your linked Google sign-in and the progress saved online are deleted straight away. Copies may stay in our provider&apos;s routine backups for a short time, until those backups are replaced. The progress on your computer is not touched. You can also ask for deletion by email.</p>
 
       <h2>Your rights</h2>
       <p>You can ask to see, correct, export or delete the information an account holds about you, and you can withdraw your consent at any time by deleting your account. These rights include those under India&apos;s Digital Personal Data Protection Act, 2023. Email <a href={`mailto:${CONTACT}?subject=KeyTrek%20privacy%20request`}>{CONTACT}</a> and you will get a reply within 30 days. If you are not satisfied with the answer, you can complain to the Data Protection Board of India.</p>
