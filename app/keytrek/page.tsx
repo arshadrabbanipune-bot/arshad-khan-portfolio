@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
 import { SiteFrame } from "../site-frame";
 import { getKeyTrekDownload } from "./release";
 
@@ -56,7 +57,7 @@ const faqs = [
   ["Is this Ridgeline Typing?", "Yes. Ridgeline Typing became KeyTrek in version 1.6. The app updates itself to the new name, and your progress, settings and live meter carry over."],
   ["Is KeyTrek free?", "Yes. Download it and use every lesson, test and challenge without paying or creating an account."],
   ["Does it need the internet?", "No. Lessons, tests, games and progress all work offline. The internet is only used to check for updates and, if you choose to sign in, to sync progress."],
-  ["Why does Windows warn me when I open the installer?", "The installer is not code-signed yet, so Microsoft SmartScreen does not recognise the publisher. Choose More info, then Run anyway. The checksum on this page lets you confirm the file is the one I published."],
+  ["Why does Windows warn me when I open the installer?", "The installer is not code-signed yet, so Microsoft SmartScreen does not recognise the publisher. Choose More info, then Run anyway. The checksum on this page lets you confirm the file is the one I published. Installing from the Microsoft Store avoids this warning."],
   ["How do updates work?", "The app checks for a new version in the background, downloads it and verifies its fingerprint. Click Restart to update and KeyTrek updates in place and reopens. You never need to uninstall, and your progress stays."],
   ["Does the live typing meter record what I type?", "No. It only counts key presses as a character, Backspace or something else. Which key you pressed is never stored or sent, so no text or password can be rebuilt from it. Its totals never leave your PC."],
   ["Which keyboard layouts work?", "You can type with any Latin keyboard layout. The on-screen keyboard and finger hints currently follow US QWERTY."],
@@ -67,6 +68,9 @@ const faqs = [
 export default async function KeyTrekPage() {
   const download = await getKeyTrekDownload();
   const details = [download.version, "Windows 10/11 · 64-bit", download.size, ".exe"].join(" · ");
+
+  // Microsoft's official Store badge (web component). Store ID from Partner Center.
+  const storeBadge = <ms-store-badge productid="9MXCWTDKVFWS" productname="KeyTrek" window-mode="full" theme="light" animation="on" language="en-us" cid="keytrek-page" />;
 
   const button = (className: string) => (
     <a className={`button rl-button ${className}`} href={download.href} download={download.fileName} data-download aria-describedby="rl-installer-details">
@@ -90,6 +94,8 @@ export default async function KeyTrekPage() {
         </div>
         <div className="rl-download-card" aria-label="Windows download">
           <p className="eyebrow rl-accent">WINDOWS DESKTOP APP</p>
+          <div className="rl-store-badge">{storeBadge}</div>
+          <p className="rl-or">or download the installer directly</p>
           {button("rl-download-button")}
           <p className="rl-installer-details" id="rl-installer-details">{details}</p>
           <div className="rl-download-links">
@@ -150,8 +156,9 @@ export default async function KeyTrekPage() {
           {download.notes && <p className="rl-notes"><b>What&apos;s new:</b> {download.notes}</p>}
           <details className="rl-checksum"><summary>Installer checksum (SHA-256)</summary><code>{download.sha256}</code></details>
         </div>
-        <div className="rl-panel-actions">{button("")}<a className="text-link" href="mailto:arshadrabbanipune@gmail.com?subject=KeyTrek%20feedback">Send feedback ↗</a></div>
+        <div className="rl-panel-actions"><div className="rl-store-badge">{storeBadge}</div>{button("")}<a className="text-link" href="mailto:arshadrabbanipune@gmail.com?subject=KeyTrek%20feedback">Send feedback ↗</a></div>
       </div>
     </section>
+    <Script type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js" strategy="afterInteractive" />
   </main></SiteFrame>;
 }

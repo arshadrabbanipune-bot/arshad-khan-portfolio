@@ -65,6 +65,9 @@
 }
 .rl-download-card .eyebrow { margin: 0 0 15px; }
 .rl-download-button { width: 100%; gap: 10px; }
+.rl-store-badge { min-height: 52px; }
+.rl-store-badge ms-store-badge::part(img) { max-height: 52px; }
+.rl-or { margin: 14px 0 12px; color: #c7d2e4; font-size: 13px; }
 .rl-installer-details { margin: 12px 0 20px; color: #c7d2e4; font-size: 13px; }
 .rl-download-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .rl-download-links a, .rl-checksum summary { color: #a5f3fc; font-size: 13px; }
