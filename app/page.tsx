@@ -6,7 +6,7 @@ import { SiteFrame } from "./site-frame";
 export const metadata: Metadata = {
   title: "Designer & Product Builder",
   description:
-    "Portfolio of Arshad Khan — industrial designer and builder of Imposter Arcade, Northstar and Enhancer.io.",
+    "Portfolio of Arshad Khan — industrial designer and builder of Imposter Arcade, KeyTrek, Northstar and Enhancer.io.",
 };
 
 const capabilities = [
@@ -34,7 +34,7 @@ export default function Home() {
             </div>
             <div className="hero-stats" aria-label="Portfolio highlights">
               <div><strong>01</strong><span>Flagship game</span></div>
-              <div><strong>03</strong><span>Featured products</span></div>
+              <div><strong>04</strong><span>Featured products</span></div>
               <div><strong>100%</strong><span>Curiosity driven</span></div>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function Home() {
         <section className="section shell" id="work">
           <div className="section-heading reveal">
             <div><p className="eyebrow">{"// FEATURED WORK"}</p><h2>Projects with a pulse.</h2></div>
-            <p>Three explorations of how thoughtful systems can change the way people play, focus, and create.</p>
+            <p>Four explorations of how thoughtful systems can change the way people play, learn, focus, and create.</p>
           </div>
 
           <article className="flagship-card reveal tilt" data-achievement="Flagship project discovered">
@@ -78,9 +78,27 @@ export default function Home() {
             </div>
           </article>
 
+          <article className="ridgeline-card" aria-labelledby="ridgeline-project-title">
+            <div className="project-copy">
+              <p className="eyebrow rl-accent"><span className="rl-new">NEW</span> TOUCH-TYPING TUTOR · WINDOWS</p>
+              <h3 id="ridgeline-project-title">KeyTrek</h3>
+              <p className="project-subtitle">Learn to type without looking.</p>
+              <p>A touch-typing expedition from the home row to the summit: 30 original lessons across six mountain worlds, timed tests, weak-key review, arcade challenges and a live typing meter. Works offline, with optional progress sync.</p>
+              <div className="tag-row"><span>30 lessons</span><span>Weak-key review</span><span>Live WPM meter</span><span>Works offline</span></div>
+              <div className="button-row compact">
+                <Link className="button rl-button magnetic" href="/keytrek">Explore &amp; download <span>↗</span></Link>
+                <a className="text-link" href="/keytrek/download">Download for Windows ↓</a>
+              </div>
+            </div>
+            <div className="rl-card-image">
+              <span className="project-number">PROJECT_02</span>
+              <Link href="/keytrek" aria-label="Explore KeyTrek for Windows"><Image src="/images/keytrek.webp" alt="KeyTrek lesson with live speed, accuracy and a colour-coded on-screen keyboard" width={1280} height={800} sizes="(max-width: 900px) 90vw, 55vw" /></Link>
+            </div>
+          </article>
+
           <article className="northstar-card reveal tilt">
             <div className="northstar-copy">
-              <p className="eyebrow cyan">PROJECT_02 · SECONDARY</p>
+              <p className="eyebrow cyan">PROJECT_03 · SECONDARY</p>
               <h3>Northstar</h3>
               <p className="project-subtitle">A calmer digital home.</p>
               <p>A human-centered productivity system designed to turn scattered plans into a connected rhythm for focus, reflection, and meaningful progress.</p>
@@ -99,7 +117,7 @@ export default function Home() {
           </article>
           <article className="enhancer-card" aria-labelledby="enhancer-project-title">
             <div className="eh-card-image">
-              <span className="project-number">PROJECT_03</span>
+              <span className="project-number">PROJECT_04</span>
               <Link href="/enhancer-io" aria-label="Explore Enhancer.io for Windows"><Image src="/images/enhancer-workspace.webp" alt="Enhancer.io Windows app with its image and wallpaper workspace" width={1600} height={1000} sizes="(max-width: 900px) 90vw, 55vw" /></Link>
             </div>
             <div className="project-copy">
