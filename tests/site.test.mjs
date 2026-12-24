@@ -111,8 +111,21 @@ test("KeyTrek installer ships with the site and matches its recorded checksum", 
 
 test("KeyTrek privacy policy covers what Google verification asks for", async () => {
   const page = await read("app/keytrek/privacy/page.tsx");
-  for (const statement of ["Google API Services User Data Policy", "Limited Use", "Delete my account", "Mumbai, India", "openid", "Digital Personal Data Protection Act", "never leave your computer"]) {
+  for (const statement of ["Google API Services User Data Policy", "Limited Use", "Delete account", "Mumbai, India", "openid", "Digital Personal Data Protection Act", "never leave your computer"]) {
     assert.match(page, new RegExp(statement));
   }
   assert.match(await read("app/keytrek/page.tsx"), /href="\/keytrek\/privacy"/);
+});
+
+test("KeyTrek's policy and chat rules cover duels, and nothing still calls the account optional", async () => {
+  const [page, policy, rules] = await Promise.all([read("app/keytrek/page.tsx"), read("app/keytrek/privacy/page.tsx"), read("app/keytrek/chat-rules/page.tsx")]);
+  for (const statement of ["Duels with friends", "never your email address", "deleted after 7 days", "The keys are not stored", "reported"]) {
+    assert.match(policy, new RegExp(statement));
+  }
+  // The same four rules as in the app (src/duel/ChatPanel.tsx).
+  for (const rule of ["Be friendly.", "No links.", "Something not OK?", "Messages don&apos;t stay."]) assert.ok(rules.includes(rule), rule);
+  for (const source of [page, policy]) {
+    assert.match(source, /href="\/keytrek\/chat-rules"/);
+    assert.doesNotMatch(source, /account is optional|optional account|no account needed|without an account|Better Auth/i);
+  }
 });

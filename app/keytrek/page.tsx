@@ -30,14 +30,14 @@ const worlds = [
 ];
 
 const features = [
-  ["Guided lessons", "Coaching tips, key drills, word drills and real sentences. Each lesson has clear pass targets and up to three stars."],
+  ["Guided lessons", "Coaching tips, key drills, word drills and real sentences. Each lesson has clear pass targets and up to five stars."],
   ["A keyboard that shows the way", "The on-screen keyboard lights the next key in its finger's colour, including which Shift to use. Turn on blank keycaps when you are ready."],
   ["Timed typing tests", "One, two, three or five minutes on original passages, with an optional no-Backspace mode and a record for each length."],
   ["Weak-key review", "A heatmap of the keys you miss most, weighted towards recent practice, with drills generated just for them."],
   ["Arcade challenges", "Rockfall, Rhythm Trail and Ghost Sprint: short games that train speed, evenness and racing your own best."],
   ["Altitude, ranks and streaks", "Earn altitude for accurate typing, climb seven ranks, keep a daily streak and collect seventeen badges."],
   ["Live typing meter", "An optional always-on-top widget shows your real speed in any program, with today's average and best."],
-  ["Sync and self-updates", "Sign in only if you want progress on more than one computer. New versions download by themselves and install in place."],
+  ["Sync and self-updates", "Your progress is saved to your free account and follows you to any computer. New versions download by themselves and install in place."],
 ];
 
 const decisions = [
@@ -50,13 +50,13 @@ const steps = [
   ["Download the installer", "Use the button on this page on a Windows 10 or 11 PC. The file is about 80 MB."],
   ["Open it from Downloads", "It installs for your Windows user only, with no administrator rights, and adds Start menu and desktop shortcuts. If Windows shows “Windows protected your PC”, choose More info, then Run anyway."],
   ["Find your starting point", "KeyTrek begins with posture tips and a one-minute baseline check, then suggests where on the map to start."],
-  ["Climb a little every day", "Set a daily goal in Settings. Turn on the live typing meter or sign in to sync progress whenever you like."],
+  ["Climb a little every day", "Set a daily goal in Settings, and turn on the live typing meter whenever you like. Your progress is saved to your account."],
 ];
 
 const faqs = [
   ["Is this Ridgeline Typing?", "Yes. Ridgeline Typing became KeyTrek in version 1.6. The app updates itself to the new name, and your progress, settings and live meter carry over."],
-  ["Is KeyTrek free?", "Yes. Download it and use every lesson, test and challenge without paying or creating an account."],
-  ["Does it need the internet?", "No. Lessons, tests, games and progress all work offline. The internet is only used to check for updates and, if you choose to sign in, to sync progress."],
+  ["Is KeyTrek free?", "Yes. Every lesson, test and challenge is free. From version 1.8, KeyTrek starts with a free account: sign in with Google or a code sent to your email."],
+  ["Does it need the internet?", "Only to sign in the first time. After that lessons, tests and games work offline. When you are online, KeyTrek syncs your progress and checks for updates."],
   ["Why does Windows warn me when I open the installer?", "The installer is not code-signed yet, so Microsoft SmartScreen does not recognise the publisher. Choose More info, then Run anyway. The checksum on this page lets you confirm the file is the one I published. Installing from the Microsoft Store avoids this warning."],
   ["How do updates work?", "The app checks for a new version in the background, downloads it and verifies its fingerprint. Click Restart to update and KeyTrek updates in place and reopens. You never need to uninstall, and your progress stays."],
   ["Does the live typing meter record what I type?", "No. It only counts key presses as a character, Backspace or something else. Which key you pressed is never stored or sent, so no text or password can be rebuilt from it. Its totals never leave your PC."],
@@ -120,7 +120,7 @@ export default async function KeyTrekPage() {
       <div className="shell"><a href="#story">01 Story</a><a href="#climb">02 The climb</a><a href="#features">03 Features</a><a href="#privacy">04 Privacy</a><a href="#install">05 Install</a><a href="#faq">06 FAQ</a><a href="#download">07 Download</a></div>
     </nav>
 
-    <section className="case-section shell" id="story"><div className="case-grid"><aside className="case-sidebar"><p className="eyebrow rl-accent">{"// THE STARTING POINT"}</p><h2>Practice that feels like progress.</h2></aside><div className="case-content"><p>Most people learn to type by staring at the keys. Unlearning that takes weeks of repetition, and most typing tutors make those weeks feel like homework. I wanted practice that keeps you coming back while staying honest about accuracy.</p><p>KeyTrek turns the course into a mountain expedition. Every lesson is a step up the trail, every accurate word adds altitude, and the map shows exactly how far you have climbed. Underneath the theme is a careful typing engine that measures speed and accuracy the same way every time.</p><div className="fact-grid"><div className="fact"><span>Lessons</span><strong>30 original lessons</strong></div><div className="fact"><span>Tests</span><strong>1, 2, 3 and 5 minutes</strong></div><div className="fact"><span>Account</span><strong>Optional</strong></div><div className="fact"><span>Core principle</span><strong>Accuracy before speed</strong></div></div></div></div></section>
+    <section className="case-section shell" id="story"><div className="case-grid"><aside className="case-sidebar"><p className="eyebrow rl-accent">{"// THE STARTING POINT"}</p><h2>Practice that feels like progress.</h2></aside><div className="case-content"><p>Most people learn to type by staring at the keys. Unlearning that takes weeks of repetition, and most typing tutors make those weeks feel like homework. I wanted practice that keeps you coming back while staying honest about accuracy.</p><p>KeyTrek turns the course into a mountain expedition. Every lesson is a step up the trail, every accurate word adds altitude, and the map shows exactly how far you have climbed. Underneath the theme is a careful typing engine that measures speed and accuracy the same way every time.</p><div className="fact-grid"><div className="fact"><span>Lessons</span><strong>30 original lessons</strong></div><div className="fact"><span>Tests</span><strong>1, 2, 3 and 5 minutes</strong></div><div className="fact"><span>Account</span><strong>Free, email or Google</strong></div><div className="fact"><span>Core principle</span><strong>Accuracy before speed</strong></div></div></div></div></section>
 
     <section className="case-section shell" id="climb">
       <div className="section-heading"><div><p className="eyebrow rl-accent">{"// SIX WORLDS, ONE TRAIL"}</p><h2>From Basecamp<br />to the summit.</h2></div><p>Each lesson opens when the one before it is passed. Finished lessons stay open, so you can return and earn more stars.</p></div>
@@ -135,9 +135,9 @@ export default async function KeyTrekPage() {
 
     <section className="case-section shell"><div className="case-grid"><aside className="case-sidebar"><p className="eyebrow rl-accent">{"// DESIGN DECISIONS"}</p><h2>A game that<br />doesn&apos;t lie.</h2></aside><div className="rl-decisions">{decisions.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></div></section>
 
-    <section className="case-section shell" id="privacy"><div className="case-grid"><aside className="case-sidebar"><p className="eyebrow rl-accent">{"// PRIVATE BY DEFAULT"}</p><h2>Your typing stays yours.</h2></aside><div className="case-content"><p>Without an account, KeyTrek sends nothing anywhere. Your lessons, results and settings are saved on your PC, and you can export a backup or reset everything from Settings.</p><p>An account is only there to carry progress between computers. Sign in with a code sent to your email, or with Google. The account keeps your email address, your name if you use Google, and one copy of your progress, merged so the best result from each device wins. You can delete it from the app at any time. The live typing meter&apos;s counts never leave your computer, signed in or not.</p><p><Link className="text-link" href="/keytrek/privacy">Read the privacy policy ↗</Link></p></div></div></section>
+    <section className="case-section shell" id="privacy"><div className="case-grid"><aside className="case-sidebar"><p className="eyebrow rl-accent">{"// PRIVATE BY DEFAULT"}</p><h2>Your typing stays yours.</h2></aside><div className="case-content"><p>Your lessons, results and settings are saved on your PC, and you can export a backup or reset everything from Settings. Until you sign in, nothing about you is sent anywhere.</p><p>From version 1.8, KeyTrek starts with a free account, so your progress follows you to any computer. Sign in with a code sent to your email, or with Google. The account keeps your email address, your name if you use Google, and one copy of your progress, merged so the best result from each device wins. You can delete it from the app at any time. The live typing meter&apos;s counts never leave your computer, signed in or not.</p><p><Link className="text-link" href="/keytrek/privacy">Read the privacy policy ↗</Link> <Link className="text-link" href="/keytrek/chat-rules">Chat rules ↗</Link></p></div></div></section>
 
-    <section className="case-section shell"><div className="case-grid"><aside className="case-sidebar"><p className="eyebrow rl-accent">{"// UNDER THE INTERFACE"}</p><h2>One codebase,<br />two apps.</h2></aside><div className="case-content"><p>The same React and TypeScript code runs as a web app and as a Windows desktop app in Electron. The desktop shell blocks every network request except the optional account server and the update feed.</p><p>Updates are checked against a SHA-256 fingerprint before they run, then installed silently in the same folder so progress and sign-in survive. The optional accounts run on self-hosted Better Auth with Neon Postgres.</p><div className="tag-row"><span>React</span><span>TypeScript</span><span>Vite</span><span>Electron</span><span>NSIS</span><span>Better Auth</span><span>Neon Postgres</span><span>Vitest</span></div></div></div></section>
+    <section className="case-section shell"><div className="case-grid"><aside className="case-sidebar"><p className="eyebrow rl-accent">{"// UNDER THE INTERFACE"}</p><h2>One codebase,<br />two apps.</h2></aside><div className="case-content"><p>The same React and TypeScript code runs as a web app and as a Windows desktop app in Electron. The desktop shell blocks every network request except the account server and the update feed.</p><p>Updates are checked against a SHA-256 fingerprint before they run, then installed silently in the same folder so progress and sign-in survive. Accounts and synced progress run on Supabase.</p><div className="tag-row"><span>React</span><span>TypeScript</span><span>Vite</span><span>Electron</span><span>NSIS</span><span>Supabase</span><span>Postgres</span><span>Vitest</span></div></div></div></section>
 
     <section className="case-section shell" id="install">
       <div className="case-grid"><aside className="case-sidebar"><p className="eyebrow rl-accent">{"// INSTALL KEYTREK"}</p><h2>Ready in a minute.</h2><p className="rl-requirements">Windows 10 or 11, 64-bit · about 300 MB of free space · a physical keyboard</p></aside>
@@ -152,7 +152,7 @@ export default async function KeyTrekPage() {
         <div>
           <p className="eyebrow rl-accent">{`WINDOWS BUILD · ${download.version.toUpperCase()}`}</p>
           <h2>Start the climb.</h2>
-          <p>{`${download.size} installer for Windows 10 and 11. Free, works offline, no account needed. Click the button, then open the downloaded file to install.`}</p>
+          <p>{`${download.size} installer for Windows 10 and 11. Free, and works offline once you have signed in. Click the button, then open the downloaded file to install.`}</p>
           {download.notes && <p className="rl-notes"><b>What&apos;s new:</b> {download.notes}</p>}
           <details className="rl-checksum"><summary>Installer checksum (SHA-256)</summary><code>{download.sha256}</code></details>
         </div>
