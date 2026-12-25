@@ -82,17 +82,17 @@ export default function Home() {
             <div className="project-copy">
               <p className="eyebrow rl-accent"><span className="rl-new">NEW</span> TOUCH-TYPING TUTOR · WINDOWS</p>
               <h3 id="ridgeline-project-title">KeyTrek</h3>
-              <p className="project-subtitle">Learn to type without looking.</p>
-              <p>A touch-typing expedition from the home row to the summit: 30 original lessons across six mountain worlds, timed tests, weak-key review, arcade challenges and a live typing meter. Works offline, with optional progress sync.</p>
-              <div className="tag-row"><span>30 lessons</span><span>Weak-key review</span><span>Live WPM meter</span><span>Works offline</span></div>
+              <p className="project-subtitle">Learn to type without looking. Then race a friend.</p>
+              <p>A touch-typing course built as a climb up Everest: 30 original lessons in six legs, timed tests, weak-key practice, arcade challenges and a live typing meter. New in 1.9: live typing duels with friends. Free from the Microsoft Store.</p>
+              <div className="tag-row"><span>30 lessons</span><span>Live duels</span><span>Weak-key practice</span><span>Live WPM meter</span></div>
               <div className="button-row compact">
-                <Link className="button rl-button magnetic" href="/keytrek">Explore &amp; download <span>↗</span></Link>
-                <a className="text-link" href="/keytrek/download">Download for Windows ↓</a>
+                <Link className="button rl-button magnetic" href="/keytrek">Explore KeyTrek <span>↗</span></Link>
+                <a className="text-link" href="https://apps.microsoft.com/detail/9MXCWTDKVFWS" target="_blank" rel="noreferrer">Get it from the Microsoft Store ↗</a>
               </div>
             </div>
             <div className="rl-card-image">
               <span className="project-number">PROJECT_02</span>
-              <Link href="/keytrek" aria-label="Explore KeyTrek for Windows"><Image src="/images/keytrek.webp" alt="KeyTrek lesson with live speed, accuracy and a colour-coded on-screen keyboard" width={1280} height={800} sizes="(max-width: 900px) 90vw, 55vw" /></Link>
+              <Link href="/keytrek" aria-label="Explore KeyTrek for Windows"><Image src="/images/keytrek-1-9-lesson.webp" alt="KeyTrek lesson with live speed, accuracy and an on-screen keyboard in finger colours" width={1600} height={900} sizes="(max-width: 900px) 90vw, 55vw" /></Link>
             </div>
           </article>
 

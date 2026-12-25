@@ -73,8 +73,11 @@ test("all local portfolio and downloadable game assets exist", async () => {
     "public/og.png",
     "public/images/enhancer-workspace.webp",
     "public/images/enhancer-file-tools.webp",
-    "public/images/keytrek.webp",
-    "public/images/keytrek-course-map.webp",
+    "public/images/keytrek-1-9-lesson.webp",
+    "public/images/keytrek-1-9-expedition-map.webp",
+    "public/images/keytrek-1-9-duel-race.webp",
+    "public/images/keytrek-1-9-duel-result.webp",
+    "public/images/keytrek-1-9-duels-board.webp",
   ];
   await Promise.all(paths.map((path) => access(new URL(path, root))));
   const zip = await stat(new URL("public/downloads/Imposter-Arcade-1.3-Final.zip", root));
@@ -87,7 +90,7 @@ test("KeyTrek page reads the app's own update feed and checks it like the update
     read("app/keytrek/release.ts"),
     read("app/keytrek/download/route.ts"),
   ]);
-  for (const statement of ["30 lessons", "Basecamp", "Summit Run", "Run anyway", "Windows 10 or 11", "never stored or sent", "SHA-256"]) {
+  for (const statement of ["30 lessons", "Run anyway", "Windows 10 or 11", "never stored or sent", "SHA-256"]) {
     assert.match(page, new RegExp(statement));
   }
   assert.match(release, /releases\/win\/latest\.json/);
@@ -97,6 +100,78 @@ test("KeyTrek page reads the app's own update feed and checks it like the update
   assert.match(route, /getKeyTrekDownload/);
   assert.doesNotMatch(page, /Ask for the installer/);
   assert.match(page, /download=\{download\.fileName\}/);
+});
+
+test("KeyTrek page has the six legs of the app and nothing left from version 1.3", async () => {
+  const [page, home] = await Promise.all([read("app/keytrek/page.tsx"), read("app/page.tsx")]);
+  // Camps, altitudes and skills as in the app (CAMPS in src/content/expedition.ts).
+  for (const [camp, altitude, skill] of [
+    ["Base Camp", "5,364", "Home row"],
+    ["Camp 1", "6,065", "Top row"],
+    ["Camp 2", "6,400", "Bottom row, A to Z"],
+    ["Camp 3", "7,160", "Capitals and punctuation"],
+    ["Camp 4", "7,950", "Numbers and symbols"],
+    ["Summit", "8,849", "Rhythm, speed and stamina"],
+  ]) assert.ok(page.includes(`"${camp}", "${altitude}\\u00a0m", "${skill}"`), camp);
+  assert.match(page, /Nine skill ranks from Iron to Legend/);
+  assert.match(page, /seventeen badges/);
+  for (const source of [page, home]) {
+    assert.doesNotMatch(source, /(?<!rl-)worlds?\b|Basecamp|Pine Valley|Granite Steps|Echo Pass|Cipher Ridge|Summit Run|VERSION 1\.3 <span>DESIGNED|any computer|keytrek\.webp|keytrek-course-map/i);
+    // "Works offline" is only true for lessons, tests and challenges, so it never stands alone.
+    assert.doesNotMatch(source, />Works offline<|Works offline\./);
+  }
+  assert.equal(page.match(/ACTUAL APP CAPTURE · VERSION 1\.9/g).length, 3);
+  assert.doesNotMatch(page, /—/);
+});
+
+test("KeyTrek pictures have the size the page gives them", async () => {
+  const page = await read("app/keytrek/page.tsx");
+  const images = [...page.matchAll(/<Image src="\/(images\/[^"]+\.webp)" alt="([^"]+)" width=\{(\d+)\} height=\{(\d+)\}/g)];
+  assert.equal(images.length, 5);
+  for (const [, path, alt, width, height] of images) {
+    const bytes = await readFile(new URL(`public/${path}`, root));
+    assert.equal(bytes.toString("latin1", 12, 16), "VP8 ", path); // lossy WebP: the size is at bytes 26 and 28
+    assert.deepEqual([bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff], [Number(width), Number(height)], path);
+    assert.ok(alt.length > 40, path);
+  }
+});
+
+test("KeyTrek page shows Duels high up and says what they need", async () => {
+  const page = await read("app/keytrek/page.tsx");
+  const duels = page.slice(page.indexOf('id="duels"'), page.indexOf('id="story"'));
+  assert.ok(page.indexOf('id="duels"') > 0 && page.indexOf('id="duels"') < page.indexOf('id="story"'));
+  assert.ok(page.indexOf('href="#duels">01 Duels') > 0);
+  for (const image of ["duel-race", "duel-result", "duels-board"]) assert.ok(duels.includes(`/images/keytrek-1-9-${image}.webp`), image);
+  assert.ok(duels.indexOf("duel-race") < duels.indexOf("duel-result"));
+  for (const statement of [
+    "KeyTrek 1.9 or later from the Microsoft Store",
+    "The .exe on this page has no Duels",
+    "An internet connection and a free KeyTrek account",
+    "on their own Windows PC",
+    'href="/keytrek/chat-rules"',
+  ]) assert.ok(duels.includes(statement), statement);
+  for (const statement of ["There are no random opponents", "never your email address", "turn it off, report a message or block somebody", "fresh every Monday", "all-time score against each friend"]) {
+    assert.ok(page.includes(statement), statement);
+  }
+  for (const question of ["Who can I race?", "Do I need the internet?", "Is the chat safe?", "Why don't I see Duels?"]) assert.ok(page.includes(question), question);
+});
+
+test("The Microsoft Store comes first wherever KeyTrek is offered, and works without Microsoft's script", async () => {
+  const [page, home, styles] = await Promise.all([read("app/keytrek/page.tsx"), read("app/page.tsx"), read("app/ridgeline.css")]);
+  const store = "https://apps.microsoft.com/detail/9MXCWTDKVFWS";
+  assert.ok(page.includes(`const STORE_URL = "${store}"`));
+  assert.match(page, /<ms-store-badge productid="9MXCWTDKVFWS"[^>]*>\s*<a className="button rl-button rl-store-link" href=\{STORE_URL\}/);
+  assert.match(styles, /ms-store-badge:defined > \.rl-store-link \{ display: none; \}/);
+  const markup = page.slice(page.indexOf("return <SiteFrame>"));
+  const badges = [...markup.matchAll(/\{storeBadge\}/g)].map((m) => m.index);
+  const installers = [...markup.matchAll(/\{exeButton\}/g)].map((m) => m.index);
+  assert.equal(badges.length, 2);
+  assert.equal(installers.length, 2);
+  badges.forEach((at, i) => assert.ok(at < installers[i], `download ${i + 1}`));
+  assert.match(page, /The \.exe is an older version without Duels/);
+  assert.match(page, /const steps[^;]*?\["Get it from the Microsoft Store"/);
+  assert.ok(home.includes(`href="${store}"`));
+  assert.doesNotMatch(home, /href="\/keytrek\/download"/);
 });
 
 test("KeyTrek installer ships with the site and matches its recorded checksum", async () => {

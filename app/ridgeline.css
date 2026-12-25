@@ -64,10 +64,16 @@
   background: radial-gradient(ellipse at 20% 0%, rgba(34, 211, 238, .18), transparent 80%), #0e1424;
 }
 .rl-download-card .eyebrow { margin: 0 0 15px; }
-.rl-download-button { width: 100%; gap: 10px; }
 .rl-store-badge { min-height: 52px; }
 .rl-store-badge ms-store-badge::part(img) { max-height: 52px; }
-.rl-or { margin: 14px 0 12px; color: #c7d2e4; font-size: 13px; }
+/* The plain Store link inside the badge: shown until Microsoft's script has turned the badge on, or always if it is blocked. */
+.rl-store-badge .rl-store-link { min-height: 52px; gap: 10px; }
+.rl-download-card .rl-store-link { width: 100%; }
+.rl-store-badge ms-store-badge:defined > .rl-store-link { display: none; }
+.rl-store-note { margin: 14px 0 0; color: #c7d2e4; font-size: 14px; }
+.rl-exe { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(103, 232, 249, .16); }
+.rl-exe-button { min-height: 44px; gap: 10px; color: #c7d2e4; font-size: 12px; }
+.rl-or { margin: 0 0 12px; color: #c7d2e4; font-size: 13px; }
 .rl-installer-details { margin: 12px 0 20px; color: #c7d2e4; font-size: 13px; }
 .rl-download-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .rl-download-links a, .rl-checksum summary { color: #a5f3fc; font-size: 13px; }
@@ -83,6 +89,7 @@
   color: #a5f3fc;
   font: 10px Consolas, monospace; letter-spacing: .1em;
 }
+.rl-hero-image figcaption a, .rl-screen figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 .rl-screen { margin-top: 40px; }
 .rl-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 25px; margin: 0; padding: 32px 0; border-bottom: 1px solid var(--line); }
 .rl-facts dt { margin-bottom: 8px; color: var(--dim); font: 10px Consolas, monospace; letter-spacing: .07em; text-transform: uppercase; }
@@ -94,8 +101,26 @@
 .rl-worlds li { display: flex; gap: 18px; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(150deg, rgba(34, 211, 238, .06), transparent 55%), var(--surface); }
 .rl-worlds li > span { color: #67e8f9; font: 11px Consolas, monospace; padding-top: 6px; }
 .rl-worlds h3 { margin: 0; font-size: 21px; letter-spacing: -.3px; }
+.rl-worlds h3 small { margin-left: 6px; color: #a5f3fc; font: 12px Consolas, monospace; letter-spacing: 0; white-space: nowrap; }
 .rl-worlds b { display: block; margin-top: 6px; color: #f0abfc; font: 10px Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
 .rl-worlds p { margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* Duels */
+.rl-duel-main { margin-top: 0; }
+.rl-duel-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.rl-duel-shots .rl-screen { margin-top: 0; border-radius: 16px; }
+.rl-duel-shots figcaption { flex-wrap: wrap; padding: 14px 18px; }
+.rl-duel-points { margin-top: 40px; }
+.rl-duel-needs {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center;
+  margin-top: 14px; padding: clamp(24px, 3vw, 36px);
+  border: 1px solid rgba(103, 232, 249, .3); border-radius: 16px;
+  background: radial-gradient(ellipse at 100% 0%, rgba(244, 114, 182, .12), transparent 60%), #0e1424;
+}
+.rl-duel-needs h3 { margin: 0 0 12px; font-size: 21px; letter-spacing: -.3px; }
+.rl-duel-needs ul { margin: 0; padding-left: 18px; color: #c7d2e4; font-size: 15px; line-height: 1.7; }
+.rl-duel-needs li::marker { color: #67e8f9; }
+.rl-duel-links { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 
 .rl-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .rl-feature { padding: 32px; border: 1px solid rgba(103, 232, 249, .16); border-radius: 16px; background: linear-gradient(135deg, rgba(76, 61, 140, .28), #0d1019); }
@@ -110,6 +135,10 @@
 
 .rl-requirements { margin-top: 22px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .rl-steps .step::before { color: #67e8f9; }
+.rl-steps .step a, .rl-faq p a { color: #a5f3fc; text-decoration: underline; text-underline-offset: 3px; }
+.rl-exe-note { margin: 8px 0 0; padding: 0 24px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.rl-exe-note b { color: var(--ink); }
+.rl-faq summary { gap: 16px; }
 .rl-faq summary::after { color: #f0abfc; }
 
 .rl-download-panel {
@@ -140,12 +169,13 @@
   .rl-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 40px; }
   .rl-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rl-worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rl-download-panel { grid-template-columns: minmax(0, 1fr); padding: 32px; }
+  .rl-download-panel, .rl-duel-needs { grid-template-columns: minmax(0, 1fr); }
+  .rl-download-panel { padding: 32px; }
   .rl-hero-image figcaption, .rl-screen figcaption { flex-wrap: wrap; font-size: 9px; }
   .rl-case .case-section { padding-block: 55px; }
 }
 @media (max-width: 560px) {
-  .rl-worlds, .rl-feature-grid { grid-template-columns: 1fr; }
+  .rl-worlds, .rl-feature-grid, .rl-duel-shots { grid-template-columns: 1fr; }
   .rl-feature { padding: 26px; }
   .rl-card-image { padding: 55px 16px 0; }
   .ridgeline-card .project-copy { padding: 27px; }
