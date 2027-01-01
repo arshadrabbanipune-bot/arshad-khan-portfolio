@@ -204,3 +204,15 @@ test("KeyTrek's policy and chat rules cover duels, and nothing still calls the a
     assert.doesNotMatch(source, /account is optional|optional account|no account needed|without an account|Better Auth/i);
   }
 });
+
+test("browser tabs show the site's own icons", async () => {
+  const [site, keytrek] = await Promise.all([read("app/layout.tsx"), read("app/keytrek/layout.tsx")]);
+  for (const [source, name] of [[site, "arshad-khan"], [keytrek, "keytrek"]]) {
+    for (const file of [`${name}.svg`, `${name}-96.png`, `${name}-180.png`]) {
+      assert.ok(source.includes(`/icons/${file}`), file);
+      await access(new URL(`public/icons/${file}`, root));
+    }
+  }
+  // The blue squares that came with the site's starter template.
+  assert.doesNotMatch(site, /favicon\.svg/);
+});
